@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">作品详情 | 汪圣杰</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#111111',
+                        secondary: '#333333',
+                        accent: '#0066ff',
+                        light: '#f5f5f5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 公共样式 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-primary font-sans">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full bg-white bg-opacity-95 nav-shadow py-4 z-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex justify-between items-center">
+                <a href="../index.html" class="text-2xl font-bold text-primary">汪圣杰</a>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex ml-auto space-x-8">
+                    <a href="../index.html" class="text-secondary hover:text-accent transition-colors">首页</a>
+                    <a href="../index.html#works" class="text-secondary hover:text-accent transition-colors">作品</a>
+                    <a href="../index.html#about" class="text-secondary hover:text-accent transition-colors">关于</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden ml-auto text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden bg-white hidden absolute top-full left-0 w-full border-t border-gray-100">
+            <div class="container mx-auto px-4 py-4">
+                <a href="../index.html" class="block py-2 text-secondary hover:text-accent">首页</a>
+                <a href="../index.html#works" class="block py-2 text-secondary hover:text-accent">作品</a>
+                <a href="../index.html#about" class="block py-2 text-secondary hover:text-accent">关于</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="pt-16 pb-16">
+        <!-- 视频播放模块 -->
+        <section class="py-8">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="relative w-full" style="padding-top: 56.25%;"> <!-- 1920:1080 = 16:9 = 56.25% -->
+                        <video class="absolute top-0 left-0 w-full h-full object-cover rounded-lg" controls>
+                            <source src="" type="video/mp4">
+                            您的浏览器不支持视频播放。
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 作品标题和简介 -->
+        <section class="pt-16 pb-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h1 id="work-title" class="text-3xl md:text-5xl font-bold mb-4"></h1>
+                    <div id="work-tags" class="flex flex-wrap gap-2 mb-6"></div>
+                    <p id="work-description" class="text-gray-600 text-lg mb-8"></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 主要图片展示 -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div id="main-image-container" class="relative cursor-pointer hover:opacity-90 transition-opacity mb-8">
+                        <img id="main-image" src="" alt="" class="w-full h-auto rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+                    </div>
+                    
+                    <!-- 额外图片展示 -->
+                    <div class="space-y-8">
+                        <!-- 横构图容器 -->
+                        <div id="horizontal-images" class="space-y-6">
+                            <div id="horizontal-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+                        </div>
+                        
+                        <!-- 竖构图容器 -->
+                        <div id="vertical-images" class="space-y-6">
+                            <div id="vertical-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 项目详情 -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <!-- 左侧：项目概述 -->
+                        <div class="fade-in">
+                            <h2 class="text-2xl font-bold mb-6">Project Overview</h2>
+                            <div id="project-overview" class="text-gray-600 mb-6 leading-relaxed space-y-6"></div>
+                            
+                            <h3 class="text-xl font-semibold mb-4 mt-8">Tools Used</h3>
+                            <div id="tools" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        
+                        <!-- 右侧：设计过程 -->
+                        <div class="fade-in">
+                            <h2 class="text-2xl font-bold mb-6">Design Process</h2>
+                            <div id="design-process" class="space-y-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 项目成果 -->
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-8">Project Outcomes</h2>
+                    <div id="outcomes" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 相关项目 -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold mb-10 text-center">Related Projects</h2>
+                <div id="related-projects" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto"></div>
+                
+                <!-- 返回作品列表按钮 -->
+                <div class="text-center mt-12">
+                    <a href="../index.html#works" class="inline-flex items-center px-8 py-3 bg-black text-white font-medium rounded-md hover:bg-gray-800 transition duration-300">
+                        Back to All Works
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-12 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold">汪圣杰</h3>
+                    <p class="text-gray-400 mt-2">一位创作数字体验的设计师。</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-behance text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-dribbble text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2026 AIGC-web by Shengjie Wang. All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 图片查看器 -->
+    <div id="image-viewer" class="image-viewer">
+        <span class="image-viewer-close" onclick="closeImageViewer()">×</span>
+        <img id="viewer-image" src="" alt="Large image view">
+    </div>
+
+    <!-- 引入作品数据 -->
+    <script src="works-data.js"></script>
+    <!-- 引入公共脚本 -->
+    <script src="main.js"></script>
+    
+    <!-- 动态渲染作品内容 -->
+    <script>
+        // 从URL参数获取作品ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const workId = urlParams.get('id') || 'work1';
+        
+        // 获取作品数据
+        const work = worksData[workId];
+        
+        if (work) {
+            // 更新页面标题
+            document.getElementById('page-title').textContent = `${work.title} | 作品详情 | 汪圣杰`;
+            
+            // 渲染作品标题和标签
+            document.getElementById('work-title').textContent = work.title;
+            const tagsContainer = document.getElementById('work-tags');
+            work.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'px-4 py-2 bg-gray-200 rounded-full text-sm';
+                tagElement.textContent = tag;
+                tagsContainer.appendChild(tagElement);
+            });
+            
+            // 渲染作品描述
+            document.getElementById('work-description').textContent = work.description;
+            
+            // 渲染视频
+            const videoElement = document.querySelector('video');
+            if (work.video) {
+                videoElement.src = work.video;
+            } else {
+                // 如果没有视频，隐藏视频模块
+                document.querySelector('section:nth-of-type(1)').style.display = 'none';
+            }
+            
+            // 渲染主要图片
+            const mainImage = document.getElementById('main-image');
+            mainImage.src = work.mainImage;
+            mainImage.alt = work.title;
+            document.getElementById('main-image-container').onclick = () => openImageViewer(work.mainImage);
+            
+            // 渲染额外图片
+            const horizontalGrid = document.getElementById('horizontal-grid');
+            const verticalGrid = document.getElementById('vertical-grid');
+            
+            // 收集所有图片（除了主图）
+            const allImages = [];
+            
+            // 对于work16，不显示额外图片
+            if (work.id === 'work16') {
+                // 清空容器
+                horizontalGrid.innerHTML = '';
+                verticalGrid.innerHTML = '';
+            } else {
+                // 优先添加用户选中的图片作为第一张
+                if (work.secondaryImage) {
+                    allImages.push({ image: work.secondaryImage, index: 2 });
+                }
+                if (work.tertiaryImage) {
+                    allImages.push({ image: work.tertiaryImage, index: 3 });
+                }
+                if (work.quaternaryImage) {
+                    allImages.push({ image: work.quaternaryImage, index: 4 });
+                }
+                if (work.quinaryImage) {
+                    allImages.push({ image: work.quinaryImage, index: 5 });
+                }
+                if (work.senaryImage) {
+                    allImages.push({ image: work.senaryImage, index: 6 });
+                }
+                if (work.septenaryImage) {
+                    allImages.push({ image: work.septenaryImage, index: 7 });
+                }
+                if (work.octonaryImage) {
+                    allImages.push({ image: work.octonaryImage, index: 8 });
+                }
+                if (work.nonaryImage) {
+                    allImages.push({ image: work.nonaryImage, index: 9 });
+                }
+                if (work.denaryImage) {
+                    allImages.push({ image: work.denaryImage, index: 10 });
+                }
+                if (work.eleventhImage) {
+                    allImages.push({ image: work.eleventhImage, index: 11 });
+                }
+                if (work.twelfthImage) {
+                    allImages.push({ image: work.twelfthImage, index: 12 });
+                }
+                if (work.thirteenthImage) {
+                    allImages.push({ image: work.thirteenthImage, index: 13 });
+                }
+                if (work.fourteenthImage) {
+                    allImages.push({ image: work.fourteenthImage, index: 14 });
+                }
+                if (work.fifteenthImage) {
+                    allImages.push({ image: work.fifteenthImage, index: 15 });
+                }
+                if (work.sixteenthImage) {
+                    allImages.push({ image: work.sixteenthImage, index: 16 });
+                }
+                if (work.seventeenthImage) {
+                    allImages.push({ image: work.seventeenthImage, index: 17 });
+                }
+                
+                // 确保只显示15张图片
+                const displayImages = allImages.slice(0, 15);
+                
+                // 清空容器
+                horizontalGrid.innerHTML = '';
+                verticalGrid.innerHTML = '';
+                
+                // 渲染图片，根据宽高比判断横竖构图
+                displayImages.forEach((item) => {
+                    const img = new Image();
+                    img.src = item.image;
+                    img.onload = function() {
+                        const imageDiv = document.createElement('div');
+                        imageDiv.className = 'relative cursor-pointer hover:opacity-90 transition-opacity';
+                        imageDiv.innerHTML = `
+                            <img src="${item.image}" alt="${work.title} - 图片 ${item.index}" class="w-full max-w-3xl mx-auto h-auto rounded-lg object-contain shadow-sm hover:shadow-md transition-shadow duration-300">
+                            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 hover:bg-opacity-20 transition-all duration-300">
+                                <span class="px-4 py-2 bg-white text-black text-sm font-medium rounded-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 opacity-0 hover:opacity-100">
+                                    <i class="fa fa-search-plus mr-2"></i>查看大图
+                                </span>
+                            </div>
+                        `;
+                        imageDiv.onclick = () => openImageViewer(item.image);
+                        
+                        // 根据宽高比判断横竖构图
+                        if (this.width > this.height) {
+                            // 横构图
+                            horizontalGrid.appendChild(imageDiv);
+                        } else {
+                            // 竖构图
+                            verticalGrid.appendChild(imageDiv);
+                        }
+                    };
+                });
+            }
+            
+            // 渲染项目概述
+            const overviewContainer = document.getElementById('project-overview');
+            work.projectOverview.paragraphs.forEach(paragraph => {
+                const p = document.createElement('p');
+                p.textContent = paragraph;
+                overviewContainer.appendChild(p);
+            });
+            
+            // 渲染工具
+            const toolsContainer = document.getElementById('tools');
+            work.tools.forEach(tool => {
+                const toolElement = document.createElement('span');
+                toolElement.className = 'px-3 py-1 bg-gray-100 rounded-full text-sm';
+                toolElement.textContent = tool;
+                toolsContainer.appendChild(toolElement);
+            });
+            
+            // 渲染设计过程
+            const processContainer = document.getElementById('design-process');
+            work.designProcess.forEach(step => {
+                const stepDiv = document.createElement('div');
+                stepDiv.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-2">${step.title}</h3>
+                    <p class="text-gray-600">${step.description}</p>
+                `;
+                processContainer.appendChild(stepDiv);
+            });
+            
+            // 渲染项目成果
+            const outcomesContainer = document.getElementById('outcomes');
+            work.outcomes.forEach((outcome, index) => {
+                const outcomeDiv = document.createElement('div');
+                outcomeDiv.className = 'bg-white p-6 rounded-lg shadow-sm fade-in';
+                outcomeDiv.style.transitionDelay = `${index * 0.2}s`;
+                outcomeDiv.innerHTML = `
+                    <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa ${outcome.icon} text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">${outcome.title}</h3>
+                    <p class="text-gray-600">${outcome.description}</p>
+                `;
+                outcomesContainer.appendChild(outcomeDiv);
+            });
+            
+            // 渲染相关项目
+            const relatedContainer = document.getElementById('related-projects');
+            work.relatedProjects.forEach((project, index) => {
+                const projectDiv = document.createElement('div');
+                projectDiv.className = 'work-card bg-white rounded-lg overflow-hidden shadow-sm group fade-in';
+                projectDiv.style.transitionDelay = `${index * 0.2}s`;
+                projectDiv.innerHTML = `
+                    <div class="relative overflow-hidden">
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-1">${project.title}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${project.description}</p>
+                        <a href="work-template.html?id=${project.id}" class="text-accent text-sm font-medium hover:underline">查看项目</a>
+                    </div>
+                `;
+                relatedContainer.appendChild(projectDiv);
+            });
+        } else {
+            // 如果找不到作品数据，显示错误信息
+            document.getElementById('work-title').textContent = '作品未找到';
+            document.getElementById('work-description').textContent = '抱歉，找不到您请求的作品。';
+        }
+    </script>
+</body>
+</html>

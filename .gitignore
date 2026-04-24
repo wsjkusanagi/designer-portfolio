@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+
+# 构建输出
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 大文件（关键！）
+*.mp4
+*.psd
+*.zip
+*.rar
+*.7z
+
+# 忽略整个3d设计文件夹
+3d设计/
